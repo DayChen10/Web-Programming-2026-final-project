@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />    <title>Games</title>
+    <link rel="stylesheet" href="styles.css" />
+        <link rel="icon" href="img/shtem_icon.png" type="image/x-icon" />
+        <script src="Shtem_shop.js" defer></script>
+        <script src="GamePage.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="Shtem" href="shop_index.html">
+          <img src="img/shtem.png" alt="shtem" width="40em" height="auto">
+          <div class="brand">Shtem</div>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="Cart.html">My Cart </a>
+        </nav>
+      </header>
+        <main class="content">
+            <!--image and title-->
+            <section class="gamecontent">
+                <img id="image" alt="shtem" width="100%", height="auto">
+                <h1 class="gametitle" id="name"></h1>
+            </section>
+            <!--discription& price purchase button-->
+            <section class="game-dis">
+                <p id="description"></p>
+                <div class="addtocart">
+                    <p id="price"></p>
+                    <button id="ADCbutton"></button> 
+                </div>
+                <dialog id="Comfirm">
+                    <h2>Successfully Added to Cart</h2>
+                    <a href="shop_index.html">
+                        Contine Shopping
+                    </a>
+                    <p>or</p>
+                    <a href="Cart.html">
+                        To shopping cart
+                    </a>
+                </dialog>
+            </section>
+        </main>
+    </div>
+  </body>
+</html>
