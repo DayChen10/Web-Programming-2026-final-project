@@ -9,6 +9,7 @@ a{
 html{
     overflow-x: hidden;
     max-width: 100%;
+    height: max-content;
 }
 
 body {
@@ -83,9 +84,10 @@ body {
 .content {
   display: flex;
   flex-direction: column;
-  align-items:flex-start ;
+  align-items:center ;
   justify-content: center;
   gap: 20px;
+  height: max-content;
 }
 
 .shop {
@@ -366,4 +368,53 @@ th {
 
 #Comfirm a:hover{
   background: #443C68;
+}
+
+.loginbox {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 50vw;
+    height: max-content;
+    background-color: #443C68;
+    gap: 20px;
+    padding:0px 0px 100px 0px;
+}
+
+@media (max-width: 768px) {
+    .loginbox {
+        width:90vw;
+    }
+}
+
+.loginbox h1,h2, h3 {
+    color: white;
+}
+
+.loginbox p{
+    color:#929292
+}
+
+.loginbox input {
+    background-color:#2f2a48;
+    color:white;
+}
+
+.loginBTN{
+    background-color: #1fa015;
+    color:white;
+    border: none;
+    border-radius: 5px;
+    width: 20vw;
+    height: 3vh;
+}
+
+.loginBTN:hover{
+    background-color: #26c51a;
+}
+
+.refpage {
+    background-color: #2f2a48;
+    color:white;
 }

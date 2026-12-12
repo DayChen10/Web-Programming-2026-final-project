@@ -1,3 +1,4 @@
+//get game information using id GET
 async function getGame(id) {
 
     try {
@@ -21,4 +22,67 @@ async function getGame(id) {
 
         return Game;
     }
+}
+
+
+//login POST
+
+async function login(username, password) {
+
+    const response = await fetch(
+        `${API_BASE_URL}/auth/login`,
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            credentials: "include",
+
+            body: JSON.stringify({
+                username: username,
+                password: password
+            })
+        }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.message || "Login failed");
+    }
+
+    return result;
+}
+
+//register POST
+
+async function register(username, password) {
+
+    const response = await fetch(
+        `${API_BASE_URL}/auth/register`,
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            credentials: "include",
+
+            body: JSON.stringify({
+                username: username,
+                password: password
+            })
+        }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.message || "Registration failed");
+    }
+
+    return result;
 }
