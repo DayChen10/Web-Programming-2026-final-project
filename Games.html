@@ -9,6 +9,7 @@
         <script src="js/api.js" defer></script>
         <script src="js/Shtem_shop.js" defer></script>
         <script src="js/GamePageApi.js" defer></script>
+        <script src="js/user.js" defer></script>
   </head>
   <body>
     <div class="page-shell">
@@ -18,7 +19,10 @@
           <div class="brand">Shtem</div>
         </a>
         <nav class="main-nav" aria-label="Main navigation">
-          <a href="Cart.html">My Cart </a>
+          <a id="cartLink" href="Cart.html">My Cart </a>
+          <a id="loginLink" href="Login.html">Login</a>
+          <a id="adminLink" href="Admin.html" hidden>Admin</a>
+          <a id="logout" hidden>Logout</a>
         </nav>
       </header>
         <main class="content">
@@ -32,7 +36,7 @@
                 <p id="description"></p>
                 <div class="addtocart">
                     <p id="price"></p>
-                    <button id="ADCbutton"></button> 
+                    <button id="ATCbutton"></button> 
                 </div>
                 <dialog id="Comfirm">
                     <h2>Successfully Added to Cart</h2>

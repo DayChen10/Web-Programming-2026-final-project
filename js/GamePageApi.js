@@ -14,7 +14,7 @@ async function initializeGamePage() {
     document.getElementById("price").textContent = `NT$${Game.price}`;
 
     //button
-    const button = document.getElementById("ADCbutton");
+    const button = document.getElementById("ATCbutton");
 
     if (Game.stock <= 0) {
         button.disabled = true;
@@ -25,7 +25,6 @@ async function initializeGamePage() {
     }
 
     //dectect Add to Cart buttom press
-    const ATCbutton = document.getElementById("ADCbutton");
     const comfirm = document.getElementById("Comfirm");
 
     button.addEventListener("click", function () {

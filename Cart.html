@@ -6,8 +6,11 @@
     <title>My shopping cart</title>
     <link rel="stylesheet" href="styles.css" />
         <link rel="icon" href="img/shtem_icon.png" type="image/x-icon" />
+        <script src="js/config.js" defer></script>
+        <script src="js/api.js" defer></script>
         <script src="js/Shtem_shop.js" defer></script>
         <script src="js/CartPage.js" defer></script>
+        <script src="js/user.js" defer></script>
   </head>
   <body>
     <div class="page-shell">
@@ -16,6 +19,11 @@
           <img src="img/shtem.png" alt="shtem" width="40em" height="auto">
           <div class="brand">Shtem</div>
         </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a id="loginLink" href="Login.html">Login</a>
+          <a id="adminLink" href="Admin.html" hidden>Admin</a>
+          <a id="logout" hidden>Logout</a>
+        </nav>
       </header>
 
       <main class="content">
