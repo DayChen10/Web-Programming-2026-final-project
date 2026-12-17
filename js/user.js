@@ -11,7 +11,7 @@ async function checkLoginStatus() {
 
             loginLink.hidden = true;
 
-            adminLink.hidden = user.role !== "admin";
+            adminLink.hidden = user.admin !== true;;
 
             logoutButton.hidden = false;
         } else {//未登入

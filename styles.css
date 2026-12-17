@@ -91,6 +91,10 @@ body {
   height: max-content;
 }
 
+.content h1{
+    color:white;
+}
+
 .shop {
   flex: 1;
   display: grid;
@@ -233,7 +237,7 @@ body {
     background: #443C68;
 }
 
-.gamecontent h1, p {
+.gamecontent h1, h2, h3, p {
     padding: 0 0 0 20px;
     color: white;
 }

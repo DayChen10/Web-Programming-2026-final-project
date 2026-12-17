@@ -10,6 +10,7 @@ async function initializeGamePage() {
 
     document.getElementById("image").src = Game.image;
     document.getElementById("name").textContent = Game.name;
+    document.getElementById("author").textContent = `Author:${Game.author}`;
     document.getElementById("description").textContent = Game.description;
     document.getElementById("price").textContent = `NT$${Game.price}`;
 

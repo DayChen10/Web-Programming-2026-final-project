@@ -6,6 +6,7 @@ const Games = [
     {
         id: 1,
         name: "Otag Adventure 2",
+        author: "TestUser",
         image: "img/Game01.png",
         price: 10,
         stock: 0,
@@ -14,6 +15,7 @@ const Games = [
     {
         id: 2,
         name: "Chungus Company",
+        author: "TestUser",
         image: "img/Game02.png",
         price: 0,
         stock: 10,
@@ -22,6 +24,7 @@ const Games = [
     {
         id: 3,
         name: "FiveNightAtCobson",
+        author: "TestUser",
         image: "img/Game03.jpg",
         price: 420,
         stock: 10,
@@ -30,6 +33,7 @@ const Games = [
     {
         id: 4,
         name: "Gay Twink Autist 6",
+        author: "TestUser",
         image :"img/Game04.png",
         price: 2999.9,
         stock: 10,
@@ -38,6 +42,7 @@ const Games = [
     {
         id: 5,
         name: "ULTRAGRILL",
+        author: "TestUser",
         image :"img/Game05.png",
         price: 421,
         stock: 30,
@@ -46,6 +51,7 @@ const Games = [
     {
         id: 6,
         name: "Tungsten Hunter Rod",
+        author: "TestUser",
         image :"img/Game06.png",
         price: 860,
         stock: 99,

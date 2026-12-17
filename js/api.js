@@ -90,20 +90,16 @@ async function register(username, password) {
 async function getCurrentUser() {
 
     // 測試用登入 
+
     if (USE_MOCK_AUTH) {
-
-        if (MOCK_USER_ROLE === "guest") {
-            return null;
-        }
-
         return {
-            id: 1,
             username: "TestUser",
-            role: MOCK_USER_ROLE
+            admin: MOCK_USER_ADMIN
         };
-    }
+    }   
 
-    // Real backend API
+
+    // 實際後端對街
     const response = await fetch(
         `${API_BASE_URL}/auth/me`,
         {
@@ -135,5 +131,75 @@ async function logout() {
 
     if (!response.ok) {
         throw new Error("Logout failed");
+    }
+}
+//get game for admin page
+async function getMyGames() {
+    // Mock testing
+    if (USE_MOCK_AUTH) {
+
+        const user = await getCurrentUser();
+
+        if (!user || user.admin !== true) {
+            throw new Error("Permission denied");
+        }
+
+        return Games.filter(
+            item => item.author === user.username
+        );
+    }
+
+    //real
+    const response = await fetch(
+        `${API_BASE_URL}/author/games`,
+        {
+            method: "GET",
+            credentials: "include"
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error("Failed to load games");
+    }
+
+    return await response.json();
+}
+//change stuff in admin page
+async function updateGame(id, data) {
+
+    const response = await fetch(
+        `${API_BASE_URL}/games/${id}`,
+        {
+            method: "PATCH",
+
+            credentials: "include",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(data)
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error("Failed to update game");
+    }
+
+    return await response.json();
+}
+//delete game in admin page
+async function deleteGame(id) {
+
+    const response = await fetch(
+        `${API_BASE_URL}/games/${id}`,
+        {
+            method: "DELETE",
+            credentials: "include"
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error("Failed to delete game");
     }
 }
