@@ -18,12 +18,18 @@ function createRowGame(game) {
     const name = document.createElement("h2");
     name.textContent = game.name;
 
+    const metadata = document.createElement("div");
+    metadata.className = "row-box-meta";
+
     const price = document.createElement("p");
+    price.className = "game-price";
     price.textContent = Number(game.price) === 0
         ? "Free"
         : `NT$${game.price}`;
 
-    article.append(image, name, price);
+    setImageWithFallback(image, game.image, null);
+    metadata.append(price);
+    article.append(image, name, metadata);
     link.appendChild(article);
 
     return link;
@@ -49,13 +55,19 @@ function createColGame(game) {
     const name = document.createElement("h1");
     name.textContent = game.name;
 
+    const metadata = document.createElement("div");
+    metadata.className = "col-box-meta";
+
     const price = document.createElement("p");
+    price.className = "game-price";
     price.textContent = Number(game.price) === 0
         ? "Free"
         : `NT$${game.price}`;
 
+    setImageWithFallback(image, game.image, null);
     div.append(image, name);
-    article.append(div, price);
+    metadata.append(price);
+    article.append(div, metadata);
     link.appendChild(article);
 
     return link;
@@ -68,18 +80,8 @@ function renderShop(games) {
         link.remove();
     });
 
-    // item in row shop
-    const featuredIds = [1, 4, 3];
-    const rowGames = featuredIds
-        .map(id => games.find(game => Number(game.id) === id))
-        .filter(Boolean);
-
-    // col shop
-    const colGames = games.filter(game =>
-        !featuredIds.includes(Number(game.id))
-    );
-
-    //append row
+    const rowGames = games.slice(0, 3);
+    const colGames = games.slice(3);
     rowGames.forEach(game => {
         shopRow.appendChild(createRowGame(game));
     });
@@ -97,27 +99,14 @@ async function loadShop() {
     shopStatus.textContent = "Loading...";
 
     try {
-        const ids = [1, 2, 3, 4, 5, 6];
-
-        const games = await Promise.all(
-            ids.map(id => getGame(id))
-        );
-        const validGames = games.filter(Boolean);
-
-        console.table(validGames);
-
-        renderShop(validGames);
-        //debug
-        shopStatus.textContent = validGames.length === 0
-            ? "No games available."
-            : "";
-
+        const games = await fetchDatabaseGames();
+        renderShop(games);
+        shopStatus.textContent = games.length === 0
+            ? "No games found."
+            : `Showing ${games.length} games.`;
     } catch (error) {
-
-        console.error("Failed to load games:", error);
-
-        shopStatus.textContent = "Failed to load games.";
-
+        console.error("Failed to load database games.", error);
+        shopStatus.textContent = `Games unavailable: ${error.message}`;
     }
 }
 
