@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 // MongoDB會自動產生_id鍵
 const gameSchema = new mongoose.Schema(
     {
+        id: {type: String},
         name: {type: String, required: true},
         image: {type: String, default: "https://dummyimage.com/1920x1080/a7b3b5/ffffff.png&text=Game+Image"},
         price: {type: Number, required: true},

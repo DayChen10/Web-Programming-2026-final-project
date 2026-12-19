@@ -17,12 +17,13 @@ async function initializeGamePage() {
     try {
         Game = await getGame(id, source);
     } catch (error) {
-        message.textContent = `Unable to load game: ${error.message}`;
+        console.error("Unable to load game.", error);
+        message.textContent = "Unable to load game.";
         return;
     }
 
     if (!Game) {
-        message.textContent = "Game was not found in the database or local catalog.";
+        message.textContent = "Game was not found.";
         return;
     }
 
@@ -35,9 +36,7 @@ async function initializeGamePage() {
     document.getElementById("author").textContent = `Author:${Game.author}`;
     document.getElementById("description").textContent = Game.description;
     document.getElementById("price").textContent = `NT$${Game.price}`;
-    message.textContent = Game.dataSource === "database"
-        ? "Game details loaded from the database."
-        : "Showing local mock data.";
+    message.textContent = "";
 
     //button
     const cartGame = Games.find(item => String(item.id) === String(Game.id));

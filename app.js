@@ -134,7 +134,7 @@ function requireAdmin(req, res, next) {
 
 function serializeGame(game) {
     return {
-        id: game.id,
+        id: game._id.toString(),
         name: game.name,
         image: game.image,
         price: game.price,

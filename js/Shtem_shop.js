@@ -163,7 +163,7 @@ async function loadDatabaseGames() {
         updateMockGameImages(databaseGames);
 
         if (databaseGames.length === 0) {
-            status.textContent = "No database games found.";
+            status.textContent = "No games found.";
             return;
         }
 
@@ -191,28 +191,24 @@ async function loadDatabaseGames() {
             const metadata = document.createElement("div");
             metadata.className = "col-box-meta";
 
-            const source = document.createElement("p");
-            source.className = "game-source";
-            source.textContent = "Source: Database";
-
             const price = document.createElement("p");
             price.className = "game-price";
             price.textContent = Number(game.price) === 0
                 ? "Free"
                 : `NT$${game.price}`;
 
-            metadata.append(source, price);
+            metadata.append(price);
             article.append(details, metadata);
             link.append(article);
             gameCards.append(link);
         }
 
         container.append(gameCards);
-        status.textContent = `Showing ${databaseGames.length} database games.`;
+        status.textContent = `Showing ${databaseGames.length} games.`;
     } catch (error) {
         updateMockGameImages([]);
         console.error("Failed to load database games.", error);
-        status.textContent = `Database games unavailable: ${error.message}`;
+        status.textContent = `Games unavailable: ${error.message}`;
     }
 }
 

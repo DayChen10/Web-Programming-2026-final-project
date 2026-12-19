@@ -10,6 +10,7 @@
     <script src="js/api.js" defer></script>
     <script src="js/Shtem_shop.js" defer></script>
     <script src="js/user.js" defer></script>
+    <script src="js/ShopPage.js" defer></script>
   </head>
   <body>
     <div class="page-shell">
@@ -30,85 +31,11 @@
           <img src="img/gem award.png" alt="shtem" width="100%" height="80%">
         <section class="shop">
           <h1>當季特賣</h1>
-          <!--上層商品-->
-          <div class="shop-row">
-            <a href="Games.html?id=1">
-              <article class="row-box">
-                <img src="/img/shtem.png" alt="shtem">
-                <h2>Otag adventure 2</h2>
-                <div class="row-box-meta">
-                  <p class="game-price">NT$10</p>
-                  <p class="game-source">Source: Mock data</p>
-                </div>
-              </article>     
-            </a>
-            <a href="Games.html?id=4">
-              <article class="row-box">
-                <img src="/img/shtem.png" alt="shtem">
-                <h2>Gay Twink Autist 6</h2>
-                <div class="row-box-meta">
-                  <p class="game-price">NT$2999</p>
-                  <p class="game-source">Source: Mock data</p>
-                </div>
-              </article>
-            </a>
-            <a href="Games.html?id=3">
-              <article class="row-box">
-                <img src="/img/shtem.png" alt="shtem">
-                <h2>FiveNightAtCobson</h2>
-                <div class="row-box-meta">
-                  <p class="game-price">NT$420</p>
-                  <p class="game-source">Source: Mock data</p>
-                </div>
-              </article>
-            </a>                      
-          </div>
-          <div class="shop-col">
+          <div class="shop-row" id="shopRow"></div>
+          <div class="shop-col" id="shopCol">
             <h2>瀏覽其他商品</h2>
-            <!--下層商品-->>
-              <a href="Games.html?id=5">           
-                <article class="col-box">
-                  <div class="col-box-div">
-                    <img src="/img/shtem.png" alt="shtem">
-                    <h1>ULTRAGRILL</h1>
-                  </div>
-                  <div class="col-box-meta">
-                    <p class="game-source">Source: Mock data</p>
-                    <p class="game-price">NT$421</p>
-                  </div>
-                </article>
-              </a>
-              <a href="Games.html?id=2">
-                <article class="col-box">
-                  <div class="col-box-div">
-                    <img src="/img/shtem.png" alt="shtem">
-                    <h1>Chungus Company</h1>
-                  </div>
-                  <div class="col-box-meta">
-                    <p class="game-source">Source: Mock data</p>
-                    <p class="game-price">Free</p>
-                  </div>
-                </article>
-              </a>
-              <a href="Games.html?id=6">
-                <article class="col-box">
-                  <div class="col-box-div">
-                    <img src="/img/shtem.png" alt="shtem">
-                    <h1>Tungsten Hunter Rod</h1>
-                  </div>
-                  <div class="col-box-meta">
-                    <p class="game-source">Source: Mock data</p>
-                    <p class="game-price">NT$860</p>
-                  </div>
-                </article>
-              </a>
-              <!---->
-
           </div>
-          <section class="shop-col" id="databaseGames" aria-labelledby="databaseGamesTitle">
-            <h2 id="databaseGamesTitle">Database games</h2>
-            <p id="databaseGamesStatus" role="status" aria-live="polite">Loading database games...</p>
-          </section>
+          <p id="shopStatus" role="status" aria-live="polite"></p>
         </section>
       </main>
     </div>
