@@ -51,6 +51,7 @@ export const gameData = [
         id: 7,
         name: 'Until The Day We Die',
         price: 340,
+        image: "img/Game07.png",
         description: "A gritty base-defense strategy game. Command your desperate survivors in a post-apocalyptic underground subway station, fortify defenses against nightly mutant swarms, and scavenge for vital resources before humanity's last light fades.",
         author: 'DarknessAngel'
     },
@@ -58,6 +59,7 @@ export const gameData = [
         id: 8,
         name: 'Desktop Goose Companion',
         price: 136,
+        image: "img/Game08.png",
         description: "A goose companion living in your computer.",
         author: 'GooseIsHere'
     },
@@ -65,6 +67,7 @@ export const gameData = [
         id: 9,
         name: 'The Ultimate Turkey Eater',
         price: 38,
+        image: "img/Game09.png",
         description: "An absurd physics-based Thanksgiving simulator. Compete in high-stakes competitive eating championships, dodge flying gravy boats, and devour endless roasted turkeys against the clock in this hilarious indie arcade brawler!",
         author: 'testunknownauthor'
     }
