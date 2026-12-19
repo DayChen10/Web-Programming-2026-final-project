@@ -378,6 +378,119 @@ table{
     margin: 0 16px;
 }
 
+.admin-content {
+    box-sizing: border-box;
+    align-items: stretch;
+    width: 100%;
+    padding: 20px;
+}
+
+.admin-content > h1,
+.admin-content > #adminMessage {
+    text-align: center;
+}
+
+.admin-toolbar {
+    width: min(100%, 1000px);
+    margin-inline: auto;
+}
+
+.admin-table {
+    width: min(calc(100% - 32px), 1000px);
+    margin-inline: auto;
+}
+
+.admin-toolbar {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.admin-table th:first-child,
+.admin-table td:first-child {
+    text-align: left;
+}
+
+.admin-table th:not(:first-child),
+.admin-table td:not(:first-child) {
+    text-align: right;
+}
+
+.admin-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.admin-toolbar button,
+.admin-actions button {
+    padding: 8px 12px;
+    color: #ffffff;
+    background: #342c4d;
+    border: 0;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.admin-toolbar button:hover,
+.admin-actions button:hover {
+    background: #2f2a48;
+}
+
+.admin-dialog {
+    width: min(90vw, 640px);
+    max-width: none;
+    padding: 24px;
+    border: 0;
+    border-radius: 8px;
+}
+
+.admin-dialog::backdrop {
+    background: rgb(0 0 0 / 55%);
+}
+
+.admin-dialog form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+}
+
+.admin-dialog form > input,
+.admin-dialog form > textarea,
+.admin-dialog #gameIdField input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    font: inherit;
+}
+
+.admin-dialog #gameIdField {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: 6px;
+}
+
+.admin-dialog #gameIdField[hidden] {
+    display: none;
+}
+
+.admin-dialog #gameId:disabled {
+    color: #666666;
+    background: #e5e5e5;
+    cursor: not-allowed;
+}
+
+.admin-dialog label[for="gameDescription"],
+.admin-dialog #gameDescription,
+.admin-dialog #formMessage {
+    grid-column: 1 / -1;
+}
+
+.admin-dialog #gameDescription {
+    min-height: 180px;
+    resize: vertical;
+}
+
 tbody {
     display: table-row-group;
 }

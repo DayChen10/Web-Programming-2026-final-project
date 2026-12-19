@@ -192,17 +192,7 @@ async function logout() {
         throw new Error("Logout failed");
     }
 }
-//get game for admin page
 async function getMyGames() {
-    // Previous mock-only lookup:
-    // if (USE_MOCK_AUTH) {
-    //     const user = await getCurrentUser();
-    //     if (!user || user.admin !== true) {
-    //         throw new Error("Permission denied");
-    //     }
-    //     return Games.filter(item => item.author === user.username);
-    // }
-
     const response = await fetch(
         `${API_BASE_URL}/author/games`,
         {
@@ -211,16 +201,17 @@ async function getMyGames() {
         }
     );
 
-    // Previous generic failure:
-    // if (!response.ok) {
-    //     throw new Error("Failed to load games");
-    // }
     if (!response.ok) {
         const result = await response.json();
-        throw new Error(result.message || "Failed to load games.");
+        throw new Error(result.message || "Failed to load your games.");
     }
 
-    return await response.json();
+    const games = await response.json();
+    if (!Array.isArray(games)) {
+        throw new Error("The games API returned an invalid response.");
+    }
+
+    return games;
 }
 
 async function createGame(data) {

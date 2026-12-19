@@ -269,11 +269,17 @@ app.patch("/api/games/:id", requireUser, requireAdmin, async (req, res) => {
     }
     if (updates.name !== undefined) updates.name = updates.name.trim();
 
-    const game = await Game.findByIdAndUpdate(req.params.id, updates, {
-        new: true,
-        runValidators: true
-    }).populate("author", "username");
-    if (!game) return res.status(404).json({ message: "Game not found." });
+    const game = await Game.findOneAndUpdate(
+        { _id: req.params.id, author: req.user._id },
+        updates,
+        {
+            new: true,
+            runValidators: true
+        }
+    ).populate("author", "username");
+    if (!game) {
+        return res.status(404).json({ message: "Game not found or you are not its author." });
+    }
     res.json(serializeGame(game));
 });
 
@@ -281,8 +287,13 @@ app.delete("/api/games/:id", requireUser, requireAdmin, async (req, res) => {
     if (!mongoose.isValidObjectId(req.params.id)) {
         return res.status(400).json({ message: "Invalid game ID." });
     }
-    const game = await Game.findByIdAndDelete(req.params.id);
-    if (!game) return res.status(404).json({ message: "Game not found." });
+    const game = await Game.findOneAndDelete({
+        _id: req.params.id,
+        author: req.user._id
+    });
+    if (!game) {
+        return res.status(404).json({ message: "Game not found or you are not its author." });
+    }
     res.sendStatus(204);
 });
 

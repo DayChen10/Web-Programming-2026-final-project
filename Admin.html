@@ -2,13 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />    <title>Admin Control</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Control</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="icon" href="img/shtem_icon.png" type="image/x-icon" />
-    <script src="js/Shtem_shop.js" defer></script>
-        <script src="js/config.js" defer></script>
-        <script src="js/api.js" defer></script>
-        <script src="js/admin.js" defer></script>
+    <script src="js/config.js" defer></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/user.js" defer></script>
+    <script src="js/admin.js" defer></script>
   </head>
   <body>
     <div class="page-shell">
@@ -20,103 +21,55 @@
         <nav class="main-nav" aria-label="Main navigation">
           <a id="cartLink" href="Cart.html">My Cart </a>
           <a id="loginLink" href="Login.html">Login</a>
+          <a id="adminLink" href="Admin.html" hidden>Admin</a>
           <a id="logout" hidden>Logout</a>
         </nav>
       </header>
-        <main class="content">
-            <h1>My Games</h1>
+      <main class="content admin-content">
+        <h1>Manage Games</h1>
+        <p id="adminMessage" role="status" aria-live="polite"></p>
 
-            <p id="adminMessage"></p>
+        <div class="admin-toolbar">
+          <button id="addGameButton" type="button">Add Game</button>
+        </div>
 
-        <!-- Game List -->
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th scope="col">Game name</th>
+              <th scope="col">Price</th>
+              <th scope="col">Options</th>
+            </tr>
+          </thead>
+          <tbody id="gameTable"></tbody>
+        </table>
 
-            <table>
+        <dialog id="gameDialog" class="admin-dialog">
+          <h2 id="dialogTitle">Add Game</h2>
+          <form id="gameForm">
+            <div id="gameIdField" hidden>
+              <label for="gameId">Game ID</label>
+              <input type="text" id="gameId" disabled>
+            </div>
 
-                <thead>
-                    <tr>
-                        <th>Game</th>
-                        <th>Price</th>
-                        <th>Stock</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
+            <label for="gameName">Name</label>
+            <input type="text" id="gameName" required>
 
-                <tbody id="gameTable"></tbody>
+            <label for="gamePrice">Price</label>
+            <input type="number" id="gamePrice" min="0" step="0.01" required>
 
-            </table>
+            <label for="gameImage">Image path or URL</label>
+            <input type="text" id="gameImage">
 
+            <label for="gameDescription">Description</label>
+            <textarea id="gameDescription" rows="8"></textarea>
 
-            <!-- Add / Edit Game Dialog -->
-
-            <dialog id="gameDialog">
-
-                <h2 id="dialogTitle">Add Game</h2>
-
-                <form id="gameForm">
-
-                    <label for="gameId">Game ID</label>
-
-                    <input type="number"
-                        id="gameId"
-                        min="1"
-                        step="1"
-                        required>
-
-
-                    <label for="gameName">Name</label>
-
-                    <input type="text"
-                        id="gameName"
-                        required>
-
-
-                    <label for="gamePrice">Price</label>
-
-                    <input type="number"
-                        id="gamePrice"
-                        min="0"
-                        step="1"
-                        required>
-
-
-                    <label for="gameStock">Stock</label>
-
-                    <input type="number"
-                        id="gameStock"
-                        min="0"
-                        step="1"
-                        required>
-
-
-                    <label for="gameImage">Image</label>
-
-                    <input type="text"
-                        id="gameImage"
-                        required>
-
-
-                    <label for="gameDescription">
-                        Description
-                    </label>
-
-                    <textarea id="gameDescription"
-                            required></textarea>
-
-
-                    <button type="submit" id="saveButton">
-                        Save
-                    </button>
-
-                    <button type="button" id="cancelButton">
-                        Cancel
-                    </button>
-
-                    <p id="formMessage"></p>
-
-                </form>
-
-            </dialog>
-        </main>
+            <button type="submit" id="saveButton">Create Game</button>
+            <button type="button" id="cancelButton">Cancel</button>
+            <p id="formMessage" role="status" aria-live="polite"></p>
+          </form>
+        </dialog>
+      </main>
     </div>
   </body>
 </html>

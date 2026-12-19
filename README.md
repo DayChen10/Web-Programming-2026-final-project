@@ -25,5 +25,5 @@
     協助分析程式執行錯誤、資料格式不一致及頁面顯示問題。
 開發過程中透過瀏覽器 DevTools、Console、Mock Data 及實際頁面操作進行程式測試，確認資料讀取、功能操作及頁面顯示是否符合預期。
 後端:
-使用 VS Code 內建的 Copilot 協助解決將 main 分支合併至 backend 分支時的衝突。
+使用 VS Code 內建的 Copilot 協助解決將 main 分支合併至 backend 分支時的衝突，並重新admin頁面。
 資料庫:
