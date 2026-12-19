@@ -38,35 +38,34 @@ async function initializeGamePage() {
     document.getElementById("price").textContent = `NT$${Game.price}`;
     message.textContent = "";
 
-    //button
-    const cartGame = Games.find(item => String(item.id) === String(Game.id));
-
-    if (!cartGame) {
-        button.textContent = "Cart unavailable";
-    } else if (Game.stock <= 0) {
-        button.disabled = true;
-        button.textContent = "Sold Out";
-    } else {
-        button.disabled = false;
-        button.textContent = "Add to Cart";
-    }
+    button.disabled = false;
+    button.textContent = "Add to Cart";
 
     //dectect Add to Cart buttom press
     const comfirm = document.getElementById("Comfirm");
 
-    if (cartGame && Game.stock > 0) button.addEventListener("click", function () {
-        console.log("xd")
-        let cart = getCart();
-        let existingItem = cart.find(item => item.id === cartGame.id);
+    button.addEventListener("click", function () {
+        const cart = getCart();
+        const matchingItems = getCartEntriesForGame(cart, Game);
+        const quantity = matchingItems.reduce((total, item) => {
+            return total + (Number.isInteger(item.quantity) ? item.quantity : 0);
+        }, 0);
 
-        if (existingItem)
-        {
-            existingItem.quantity++;
+        let cartItem;
+        if (matchingItems.length > 0) {
+            cartItem = matchingItems[0];
+            cartItem.id = String(Game.id);
+            cartItem.quantity = quantity + 1;
+            for (const duplicate of matchingItems.slice(1)) {
+                cart.splice(cart.indexOf(duplicate), 1);
+            }
+        } else {
+            cartItem = { id: String(Game.id), quantity: 1 };
+            cart.push(cartItem);
         }
-        else
-        {
-            cart.push({id: cartGame.id,quantity: 1});
-        }
+        cartItem.name = Game.name;
+        cartItem.price = Game.price;
+        cartItem.image = Game.image;
 
         saveCart(cart);
         comfirm.showModal();

@@ -146,11 +146,19 @@ async function setGamePageImage(image, game) {
 
 //Cart
 function getCart() {
-    return JSON.parse(localStorage.getItem("cart")) || [];
+    const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+    return Array.isArray(cart) ? cart : [];
 }
 
 function saveCart(cart) {
     localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function getCartEntriesForGame(cart, game) {
+    const ids = new Set([String(game.id)]);
+    const mockGame = findMatchingGame(Games, game);
+    if (mockGame) ids.add(String(mockGame.id));
+    return cart.filter(item => item && ids.has(String(item.id)));
 }
 
 async function loadDatabaseGames() {

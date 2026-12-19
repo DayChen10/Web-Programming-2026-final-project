@@ -40,8 +40,7 @@ async function getGame(id, source = "auto") {
                 ? {
                     ...matchingLocalGame,
                     ...result,
-                    id: matchingLocalGame.id,
-                    stock: result.stock ?? matchingLocalGame.stock,
+                    id: result.id,
                     dataSource: "database"
                 }
                 : { ...result, dataSource: "database" };
@@ -59,8 +58,7 @@ async function getGame(id, source = "auto") {
             return {
                 ...localGame,
                 ...databaseGame,
-                id: localGame.id,
-                stock: databaseGame.stock ?? localGame.stock,
+                id: databaseGame.id,
                 dataSource: "database"
             };
         }

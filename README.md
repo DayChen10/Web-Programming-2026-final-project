@@ -12,8 +12,7 @@
 此圖使用draw.io製作
 後端:
 使用 Node.js 與 Express 提供前端網頁及 REST API。使用者登入後會透過簽章的 HTTP-only Cookie 維持工作階段；遊戲管理功能僅限管理員使用。Mongoose 連接 MongoDB Atlas，Games 集合中的遊戲會參照 Users 集合中的作者。
-
-資料流程：前端 → Express API → Mongoose → MongoDB Atlas
+*資料流程：前端 → Express API → Mongoose → MongoDB Atlas
 ## 環境設定與啟動步驟
 
 ## API 文件摘要

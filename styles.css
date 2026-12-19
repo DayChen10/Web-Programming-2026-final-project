@@ -336,6 +336,19 @@ body {
 
 .payment{
     padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+.payment #sumprice {
+    order: 1;
+    margin: 0;
+}
+
+.payment #ClearLS {
+    order: 2;
 }
 
 .payment button{
@@ -360,6 +373,11 @@ table{
     width: 100%;
 }
 
+.Carttitle table {
+    width: calc(100% - 32px);
+    margin: 0 16px;
+}
+
 tbody {
     display: table-row-group;
 }
@@ -375,8 +393,28 @@ td {
     padding: 20px 10px 20px 10px;
 }
 
+.Carttitle table th:first-child,
+.Carttitle table td:first-child {
+    text-align: left;
+}
+
+.Carttitle table th:not(:first-child),
+.Carttitle table td:not(:first-child),
+#cartMessage,
+#sumprice {
+    text-align: right;
+}
+
+.cart-quantity-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
 th {
     color:white;
+    padding: 15px 10px;
 }
 
 .removebtn {
