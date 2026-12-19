@@ -91,12 +91,12 @@ async function getCurrentUser() {
 
     // 測試用登入 
 
-    if (USE_MOCK_AUTH) {
-        return {
-            username: "TestUser",
-            admin: MOCK_USER_ADMIN
-        };
-    }   
+    // if (USE_MOCK_AUTH) {
+    //     return {
+    //         username: "TestUser",
+    //         admin: MOCK_USER_ADMIN
+    //     };
+    // }
 
 
     // 實際後端對街
@@ -135,21 +135,15 @@ async function logout() {
 }
 //get game for admin page
 async function getMyGames() {
-    // Mock testing
-    if (USE_MOCK_AUTH) {
+    // Previous mock-only lookup:
+    // if (USE_MOCK_AUTH) {
+    //     const user = await getCurrentUser();
+    //     if (!user || user.admin !== true) {
+    //         throw new Error("Permission denied");
+    //     }
+    //     return Games.filter(item => item.author === user.username);
+    // }
 
-        const user = await getCurrentUser();
-
-        if (!user || user.admin !== true) {
-            throw new Error("Permission denied");
-        }
-
-        return Games.filter(
-            item => item.author === user.username
-        );
-    }
-
-    //real
     const response = await fetch(
         `${API_BASE_URL}/author/games`,
         {
@@ -158,12 +152,30 @@ async function getMyGames() {
         }
     );
 
+    // Previous generic failure:
+    // if (!response.ok) {
+    //     throw new Error("Failed to load games");
+    // }
     if (!response.ok) {
-        throw new Error("Failed to load games");
+        const result = await response.json();
+        throw new Error(result.message || "Failed to load games.");
     }
 
     return await response.json();
 }
+
+async function createGame(data) {
+    const response = await fetch(`${API_BASE_URL}/games`, {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.message || "Failed to create game.");
+    return result;
+}
+
 //change stuff in admin page
 async function updateGame(id, data) {
 
@@ -182,11 +194,13 @@ async function updateGame(id, data) {
         }
     );
 
-    if (!response.ok) {
-        throw new Error("Failed to update game");
-    }
-
-    return await response.json();
+    // Previous generic failure:
+    // if (!response.ok) {
+    //     throw new Error("Failed to update game");
+    // }
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.message || "Failed to update game.");
+    return result;
 }
 //delete game in admin page
 async function deleteGame(id) {
@@ -200,6 +214,8 @@ async function deleteGame(id) {
     );
 
     if (!response.ok) {
-        throw new Error("Failed to delete game");
+        // Previous generic failure: throw new Error("Failed to delete game");
+        const result = await response.json();
+        throw new Error(result.message || "Failed to delete game.");
     }
 }
