@@ -4,9 +4,9 @@ import { fileURLToPath } from "node:url";
 import dotenv from "dotenv";
 import express from "express";
 import mongoose from "mongoose";
-import connectDB from "../config/db.js";
-import Game from "../models/gameSchema.js";
-import User from "../models/userSchema.js";
+import connectDB from "./config/db.js";
+import Game from "./models/gameSchema.js";
+import User from "./models/userSchema.js";
 
 dotenv.config();
 
