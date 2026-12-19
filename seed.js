@@ -22,16 +22,12 @@ async function main() {
             userMap[user.username] = user._id;
         });
 
-        //將個別Game資料中的author轉換為authorid(ObjectId)，若找不到則返回UnknownUser
+        //將個別Game資料中的author轉換為對應User的ObjectId，若找不到則返回UnknownUser
         const unknownUserId = userMap['UnknownUser'];
-        const modifiedGameData = gameData.map((game) => {
-            const hasAuthor = Boolean(userMap[game.author]);
-            return {
-                ...game,
-                author: hasAuthor ? game.author : 'UnknownUser',
-                authorid: userMap[game.author] || unknownUserId
-            };
-        });
+        const modifiedGameData = gameData.map((game) => ({
+            ...game,
+            author: userMap[game.author] || unknownUserId
+        }));
 
         //匯入Game資料
         const createdGames = await Game.insertMany(modifiedGameData);

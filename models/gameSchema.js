@@ -8,8 +8,7 @@ const gameSchema = new mongoose.Schema(
         image: {type: String, default: "https://dummyimage.com/1920x1080/a7b3b5/ffffff.png&text=Game+Image"},
         price: {type: Number, required: true},
         description: {type: String, default: ""},
-        author: {type: String, default: "UnknownUser"},
-        authorid: {type: mongoose.Schema.Types.ObjectId, ref: "User"}
+        author: {type: mongoose.Schema.Types.ObjectId, ref: "User"}
     },
     {
         timestamps: true
