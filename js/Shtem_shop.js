@@ -59,6 +59,91 @@ const Games = [
     }
 ];
 
+let databaseGamesPromise;
+
+async function fetchDatabaseGames() {
+    if (!databaseGamesPromise) {
+        databaseGamesPromise = (async () => {
+            const response = await fetch(`${API_BASE_URL}/games`);
+            if (!response.ok) {
+                throw new Error(`HTTP Error: ${response.status}`);
+            }
+
+            const databaseGames = await response.json();
+            if (!Array.isArray(databaseGames)) {
+                throw new Error("The games API returned an invalid response.");
+            }
+            if (databaseGames.some(game => !game || !game.id || typeof game.name !== "string")) {
+                throw new Error("The games API returned an invalid game.");
+            }
+
+            return databaseGames;
+        })();
+    }
+
+    return databaseGamesPromise;
+}
+
+function findMatchingGame(games, game) {
+    const gameName = typeof game.name === "string" ? game.name.trim().toLowerCase() : "";
+    return games.find(item => item && String(item.id ?? item._id) === String(game.id))
+        || games.find(item => item && typeof item.name === "string"
+            && item.name.trim().toLowerCase() === gameName);
+}
+
+function setImageWithFallback(image, databaseImage, mockImage) {
+    const sources = [...new Set([databaseImage, mockImage, "/img/shtem.png"]
+        .filter(source => typeof source === "string" && source.trim())
+        .map(source => source.trim()))];
+    let sourceIndex = 0;
+
+    image.onerror = () => {
+        sourceIndex += 1;
+        if (sourceIndex < sources.length) {
+            image.src = sources[sourceIndex];
+        } else {
+            image.onerror = null;
+        }
+    };
+    image.src = sources[0] || "/img/shtem.png";
+}
+
+function updateMockGameImages(databaseGames) {
+    const mockCards = document.querySelectorAll(
+        ".shop-row .row-box, .shop-col:not(#databaseGames) .col-box"
+    );
+
+    for (const card of mockCards) {
+        const link = card.closest("a");
+        const image = card.querySelector("img");
+        if (!link || !image) continue;
+
+        const gameId = new URL(link.href, window.location.href).searchParams.get("id");
+        const mockGame = Games.find(game => String(game.id) === gameId);
+        if (!mockGame) continue;
+
+        const databaseGame = findMatchingGame(databaseGames, mockGame);
+        setImageWithFallback(image, databaseGame?.image, mockGame.image);
+    }
+}
+
+async function setGamePageImage(image, game) {
+    const mockGame = findMatchingGame(Games, game);
+    let databaseImage = game.dataSource === "database" ? game.image : null;
+
+    try {
+        const databaseGames = await fetchDatabaseGames();
+        const databaseGame = findMatchingGame(databaseGames, game);
+        if (databaseGame?.image) {
+            databaseImage = databaseGame.image;
+        }
+    } catch (error) {
+        console.error("Failed to check the database image; using the mock image fallback.", error);
+    }
+
+    setImageWithFallback(image, databaseImage, mockGame?.image || game.image);
+}
+
 //Cart
 function getCart() {
     return JSON.parse(localStorage.getItem("cart")) || [];
@@ -67,4 +152,69 @@ function getCart() {
 function saveCart(cart) {
     localStorage.setItem("cart", JSON.stringify(cart));
 }
+
+async function loadDatabaseGames() {
+    const container = document.getElementById("databaseGames");
+    const status = document.getElementById("databaseGamesStatus");
+    if (!container || !status) return;
+
+    try {
+        const databaseGames = await fetchDatabaseGames();
+        updateMockGameImages(databaseGames);
+
+        if (databaseGames.length === 0) {
+            status.textContent = "No database games found.";
+            return;
+        }
+
+        const gameCards = document.createDocumentFragment();
+        for (const game of databaseGames) {
+            const link = document.createElement("a");
+            link.href = `Games.html?id=${encodeURIComponent(game.id)}`;
+
+            const article = document.createElement("article");
+            article.className = "col-box";
+
+            const details = document.createElement("div");
+            details.className = "col-box-div";
+
+            const image = document.createElement("img");
+            image.alt = game.name;
+            const mockGame = findMatchingGame(Games, game);
+            setImageWithFallback(image, game.image, mockGame?.image);
+
+            const name = document.createElement("h1");
+            name.textContent = game.name;
+
+            details.append(image, name);
+
+            const metadata = document.createElement("div");
+            metadata.className = "col-box-meta";
+
+            const source = document.createElement("p");
+            source.className = "game-source";
+            source.textContent = "Source: Database";
+
+            const price = document.createElement("p");
+            price.className = "game-price";
+            price.textContent = Number(game.price) === 0
+                ? "Free"
+                : `NT$${game.price}`;
+
+            metadata.append(source, price);
+            article.append(details, metadata);
+            link.append(article);
+            gameCards.append(link);
+        }
+
+        container.append(gameCards);
+        status.textContent = `Showing ${databaseGames.length} database games.`;
+    } catch (error) {
+        updateMockGameImages([]);
+        console.error("Failed to load database games.", error);
+        status.textContent = `Database games unavailable: ${error.message}`;
+    }
+}
+
+loadDatabaseGames();
 

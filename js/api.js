@@ -1,26 +1,87 @@
 //get game information using id GET
-async function getGame(id) {
+async function getGame(id, source = "auto") {
+    const stringId = String(id ?? "");
+    const localGame = Games.find(item => String(item.id) === stringId);
+    const isDatabaseId = /^[a-f\d]{24}$/i.test(stringId);
+
+    if (!["auto", "mock", "database"].includes(source)) {
+        throw new Error(`Unknown game data source "${source}".`);
+    }
+    if (source === "mock") {
+        if (!localGame) throw new Error(`Game ID "${stringId}" is not in the local catalog.`);
+        return { ...localGame, dataSource: "mock" };
+    }
+    if (source === "auto" && localGame && !isDatabaseId) {
+        return { ...localGame, dataSource: "mock" };
+    }
 
     try {
+        if (!isDatabaseId && !localGame) {
+            throw new Error(`Game ID "${stringId}" is not in the local catalog.`);
+        }
 
+        // Previous default behavior preferred a database name match for every local ID.
         const response = await fetch(
-            `${API_BASE_URL}/games/${id}`
+            isDatabaseId
+                ? `${API_BASE_URL}/games/${encodeURIComponent(stringId)}`
+                : `${API_BASE_URL}/games`
         );
 
         if (!response.ok) {
             throw new Error(`HTTP Error: ${response.status}`);
         }
 
-        return await response.json();
+        const result = await response.json();
+        if (isDatabaseId) {
+            const matchingLocalGame = Games.find(
+                item => item.name.trim().toLowerCase() === result.name?.trim().toLowerCase()
+            );
+            return matchingLocalGame
+                ? {
+                    ...matchingLocalGame,
+                    ...result,
+                    id: matchingLocalGame.id,
+                    stock: result.stock ?? matchingLocalGame.stock,
+                    dataSource: "database"
+                }
+                : { ...result, dataSource: "database" };
+        }
+
+        if (!Array.isArray(result)) {
+            throw new Error("The games API returned an invalid response.");
+        }
+
+        const databaseGame = result.find(
+            game => typeof game.name === "string"
+                && game.name.trim().toLowerCase() === localGame.name.trim().toLowerCase()
+        );
+        if (databaseGame) {
+            return {
+                ...localGame,
+                ...databaseGame,
+                id: localGame.id,
+                stock: databaseGame.stock ?? localGame.stock,
+                dataSource: "database"
+            };
+        }
+
+        if (source === "database") {
+            throw new Error(`No database game matched "${localGame.name}".`);
+        }
+
+        console.warn(`No database game matched "${localGame.name}"; using local mock data.`);
+        return { ...localGame, dataSource: "mock" };
 
     } catch (error) {
+        if (source === "database" || !localGame) {
+            throw error;
+        }
 
-        console.warn("Fetch failed. Using data from Shtem_shop");
+        console.warn("Database lookup failed. Using local mock data.");
         console.error(error);
-
-        const Game = Games.find(item => item.id === id);
-
-        return Game;
+        // Previous strict comparison did not match IDs read from the URL as strings:
+        // const Game = Games.find(item => item.id === id);
+        return { ...localGame, dataSource: "mock" };
     }
 }
 

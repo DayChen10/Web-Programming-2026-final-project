@@ -152,6 +152,20 @@ body {
     padding:5px
 }
 
+.row-box-meta{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 5px;
+}
+
+.row-box-meta p{
+    width: auto;
+    margin: 0;
+    white-space: nowrap;
+}
+
 @media (max-width: 768px) {
     .row-box{
         height: 15em;
@@ -196,8 +210,21 @@ body {
 .col-box-div{
     display: flex;
     flex-direction: row;
-    width: 100%;
+    flex: 1;
+    min-width: 0;
     gap: 20px;
+}
+
+.col-box-meta{
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 12px;
+}
+
+.col-box-meta p{
+    margin: 0;
+    white-space: nowrap;
 }
 
 @media (max-width: 768px) {
