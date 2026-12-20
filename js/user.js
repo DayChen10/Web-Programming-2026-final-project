@@ -44,7 +44,7 @@ logoutButton.addEventListener("click", async function() {
         
         await logout();
         
-        window.location.href = "Login.html";
+        window.location.href = "login.html";
         
     } catch (error) {
         

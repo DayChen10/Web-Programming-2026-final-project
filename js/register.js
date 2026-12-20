@@ -49,7 +49,7 @@ loginForm.addEventListener("submit", async function(event) {
 
         loginMessage.textContent = result.message;
 
-        window.location.href = "Login.html";
+        window.location.href = "login.html";
 
     } catch (error) {
 
