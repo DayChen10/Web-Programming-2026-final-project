@@ -1,26 +1,85 @@
 //get game information using id GET
-async function getGame(id) {
+async function getGame(id, source = "auto") {
+    const stringId = String(id ?? "");
+    const localGame = Games.find(item => String(item.id) === stringId);
+    const isDatabaseId = /^[a-f\d]{24}$/i.test(stringId);
+
+    if (!["auto", "mock", "database"].includes(source)) {
+        throw new Error(`Unknown game data source "${source}".`);
+    }
+    if (source === "mock") {
+        if (!localGame) throw new Error(`Game ID "${stringId}" is not in the local catalog.`);
+        return { ...localGame, dataSource: "mock" };
+    }
+    if (source === "auto" && localGame && !isDatabaseId) {
+        return { ...localGame, dataSource: "mock" };
+    }
 
     try {
+        if (!isDatabaseId && !localGame) {
+            throw new Error(`Game ID "${stringId}" is not in the local catalog.`);
+        }
 
+        // Previous default behavior preferred a database name match for every local ID.
         const response = await fetch(
-            `${API_BASE_URL}/games/${id}`
+            isDatabaseId
+                ? `${API_BASE_URL}/games/${encodeURIComponent(stringId)}`
+                : `${API_BASE_URL}/games`
         );
 
         if (!response.ok) {
             throw new Error(`HTTP Error: ${response.status}`);
         }
 
-        return await response.json();
+        const result = await response.json();
+        if (isDatabaseId) {
+            const matchingLocalGame = Games.find(
+                item => item.name.trim().toLowerCase() === result.name?.trim().toLowerCase()
+            );
+            return matchingLocalGame
+                ? {
+                    ...matchingLocalGame,
+                    ...result,
+                    id: result.id,
+                    dataSource: "database"
+                }
+                : { ...result, dataSource: "database" };
+        }
+
+        if (!Array.isArray(result)) {
+            throw new Error("The games API returned an invalid response.");
+        }
+
+        const databaseGame = result.find(
+            game => typeof game.name === "string"
+                && game.name.trim().toLowerCase() === localGame.name.trim().toLowerCase()
+        );
+        if (databaseGame) {
+            return {
+                ...localGame,
+                ...databaseGame,
+                id: databaseGame.id,
+                dataSource: "database"
+            };
+        }
+
+        if (source === "database") {
+            throw new Error(`No database game matched "${localGame.name}".`);
+        }
+
+        console.warn(`No database game matched "${localGame.name}"; using local mock data.`);
+        return { ...localGame, dataSource: "mock" };
 
     } catch (error) {
+        if (source === "database" || !localGame) {
+            throw error;
+        }
 
-        console.warn("Fetch failed. Using data from Shtem_shop");
+        console.warn("Database lookup failed. Using local mock data.");
         console.error(error);
-
-        const Game = Games.find(item => item.id === id);
-
-        return Game;
+        // Previous strict comparison did not match IDs read from the URL as strings:
+        // const Game = Games.find(item => item.id === id);
+        return { ...localGame, dataSource: "mock" };
     }
 }
 
@@ -91,12 +150,12 @@ async function getCurrentUser() {
 
     // 測試用登入 
 
-    if (USE_MOCK_AUTH) {
-        return {
-            username: "TestUser",
-            admin: MOCK_USER_ADMIN
-        };
-    }   
+    // if (USE_MOCK_AUTH) {
+    //     return {
+    //         username: "TestUser",
+    //         admin: MOCK_USER_ADMIN
+    //     };
+    // }
 
 
     // 實際後端對街
@@ -133,23 +192,7 @@ async function logout() {
         throw new Error("Logout failed");
     }
 }
-//get game for admin page
 async function getMyGames() {
-    // Mock testing
-    if (USE_MOCK_AUTH) {
-
-        const user = await getCurrentUser();
-
-        if (!user || user.admin !== true) {
-            throw new Error("Permission denied");
-        }
-
-        return Games.filter(
-            item => item.author === user.username
-        );
-    }
-
-    //real
     const response = await fetch(
         `${API_BASE_URL}/author/games`,
         {
@@ -159,11 +202,30 @@ async function getMyGames() {
     );
 
     if (!response.ok) {
-        throw new Error("Failed to load games");
+        const result = await response.json();
+        throw new Error(result.message || "Failed to load your games.");
     }
 
-    return await response.json();
+    const games = await response.json();
+    if (!Array.isArray(games)) {
+        throw new Error("The games API returned an invalid response.");
+    }
+
+    return games;
 }
+
+async function createGame(data) {
+    const response = await fetch(`${API_BASE_URL}/games`, {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.message || "Failed to create game.");
+    return result;
+}
+
 //change stuff in admin page
 async function updateGame(id, data) {
 
@@ -182,11 +244,13 @@ async function updateGame(id, data) {
         }
     );
 
-    if (!response.ok) {
-        throw new Error("Failed to update game");
-    }
-
-    return await response.json();
+    // Previous generic failure:
+    // if (!response.ok) {
+    //     throw new Error("Failed to update game");
+    // }
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.message || "Failed to update game.");
+    return result;
 }
 //delete game in admin page
 async function deleteGame(id) {
@@ -200,6 +264,8 @@ async function deleteGame(id) {
     );
 
     if (!response.ok) {
-        throw new Error("Failed to delete game");
+        // Previous generic failure: throw new Error("Failed to delete game");
+        const result = await response.json();
+        throw new Error(result.message || "Failed to delete game.");
     }
 }
