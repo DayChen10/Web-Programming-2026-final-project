@@ -125,12 +125,27 @@ body {
     height:max-content;
     background: #393053;
     gap:20px;
-    scrollbar-width: none;
     flex-wrap: nowrap;
 }
 
 .shop-row :hover{
     background: #3b3459;
+}
+
+.shop-row::-webkit-scrollbar {
+    height: 10px;
+}
+
+.shop-row::-webkit-scrollbar-track {
+    background: #2f2a48;
+}
+
+.shop-row::-webkit-scrollbar-thumb {
+    background: #1d1725;
+}
+
+.shop-row::-webkit-scrollbar-thumb:hover {
+    background: #443C68;
 }
 
 .row-box{

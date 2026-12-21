@@ -80,8 +80,8 @@ function renderShop(games) {
         link.remove();
     });
 
-    const rowGames = games.slice(0, 3);
-    const colGames = games.slice(3);
+    const rowGames = games.slice(0, 5);
+    const colGames = games.slice(5);
     rowGames.forEach(game => {
         shopRow.appendChild(createRowGame(game));
     });

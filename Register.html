@@ -23,14 +23,12 @@
         <main class="content">
             <form id="loginform" class="loginbox">
                 <h1>Register</h1>
-                <input type="text" id="username" name="username" placeholder="username" required pattern="[A-Za-z0-9]{3,12}" required>
-                <input type="text" id="password" name="password" placeholder="password" pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{3,32}" required>
-                <input type="text" id="cfpassword" name="cfpassword" placeholder="confirm password" pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{3,32}" required>
+                <input type="text" id="username" name="username" placeholder="username" required pattern="[A-Za-z0-9]{3,16}" required>
+                <input type="password" id="password" name="password" placeholder="password" pattern="[A-Za-z0-9]{3,32}" required>
+                <input type="password" id="cfpassword" name="cfpassword" placeholder="confirm password" pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{3,32}" required>
                 <p>
-                    • username can only contain english alphabet<br>
-                    • username must be more then 3 word cannot exeed 12 words<br>
+                    • username must be more then 3 word cannot exeed 16 words<br>
                     • password must be more then 3 word and cannot exeed 32 words<br>
-                    • password must be contain at least 1 capital letter, 1 lowercase letter and 1 number
                 </p>
                 <p id="loginmessage"></p>
                 <button id="loginBTN" class="loginBTN" type="submit">Register</button>
