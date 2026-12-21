@@ -126,6 +126,7 @@ HTTP Status Codes
 
 後端:
 使用 VS Code 內建的 Copilot 協助解決將 main 分支合併至 backend 分支時的衝突，並重新admin頁面。
+<br>
 資料庫:  
 使用Gemini Notebook (NotebookLM)協助以下事項：
 - 協助設計seed.js資料庫初始化程式：包含username與_id的對照表，以及查無作者時自動歸類至UnknownUser的防呆機制。
