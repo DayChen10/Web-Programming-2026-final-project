@@ -131,4 +131,3 @@ HTTP Status Codes
 使用Gemini Notebook (NotebookLM)協助以下事項：
 - 協助設計seed.js資料庫初始化程式：包含username與_id的對照表，以及查無作者時自動歸類至UnknownUser的防呆機制。
 - 假資料生成：產生多組帳號、密碼，以及遊戲簡介，確保資料的完整度。
-使用 VS Code 內建的 Copilot 協助解決將 main 分支合併至 backend 分支時的衝突，並重新admin頁面。
